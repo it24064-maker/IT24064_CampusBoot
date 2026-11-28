@@ -33,3 +33,25 @@ demo/
 ├── mvnw                          # Maven Wrapper script (Linux/macOS)
 ├── mvnw.cmd                      # Maven Wrapper script (Windows)
 └── pom.xml                       # Maven dependencies and build configuration
+## Requirements
+
+* JDK 11 or newer
+
+## Build & Run
+
+```bash
+javac *.java
+java Main
+[Container] Registered: gradeController (GradeController)
+[Container] Skipped: ReportPrinter (no @Component)
+[Container] Injected: app.name -> GradeController.appName
+[Container] Injected: app.passMark -> GradeController.passMark
+--- Validation ---
+VIOLATION: score - Score must be between 0 and 100 (actual: 120)
+OK
+VIOLATION: semester - Value out of range (actual: 15)
+--- Routing ---
+[Router] /hello -> Welcome to CampusBoot
+[Router] /status -> Pass mark is 40
+[Router] /unknown -> 404 Not Found: /unknown
+fieldName - message (actual: value)
