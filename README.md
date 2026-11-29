@@ -8,8 +8,8 @@ A lightweight Java project demonstrating custom annotations and Java Reflection.
 
 | Field | Details |
 | :--- | :--- |
-| **Name** | *[Your Name]* |
-| **Student ID** | *[Your Student ID]* |
+| **Name** | *MOST ROKSANA AKTER* |
+| **Student ID** | *IT24064* |
 | **University** | Mawlana Bhashani Science and Technology University (MBSTU) |
 | **Department** | Information and Communication Technology (ICT) |
 | **Course Title** | Software Engineering Project Management |
