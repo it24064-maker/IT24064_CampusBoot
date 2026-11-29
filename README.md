@@ -1,57 +1,81 @@
-# Demo - Spring Boot Project
+# CampusBoot — Custom Annotation Framework
 
-A starter Spring Boot web/backend application built with Java and Maven. It provides a clean project structure ready for developing REST APIs, web services, or enterprise applications.
+A lightweight Java project demonstrating custom annotations and Java Reflection. It implements a miniature dependency-injection container, field validation, and method routing without any external libraries.
 
-## Features
+---
 
-| Feature | Component / File | Description |
+## Student Information
+
+| Field | Details |
+| :--- | :--- |
+| **Name** | *[Your Name]* |
+| **Student ID** | *[Your Student ID]* |
+| **University** | Mawlana Bhashani Science and Technology University (MBSTU) |
+| **Department** | Information and Communication Technology (ICT) |
+| **Course Title** | Software Engineering Project Management |
+| **Course Code** | ICT 3107 |
+| **Assignment** | Build "CampusBoot" with Custom Annotations |
+
+---
+
+## 1. Project Overview
+
+The objective of this assignment is to build a miniature annotation-driven framework called **CampusBoot** using Java custom annotations and Reflection.
+
+The project defines four custom annotations:
+
+| Annotation | Target | Purpose |
 | :--- | :--- | :--- |
-| **Application Entry Point** | `DemoApplication.java` | Bootstraps and launches the Spring Boot application |
-| **Configuration Management** | `application.properties` | Centralizes environment and application settings |
-| **Build & Dependency Automation** | `pom.xml` & Maven Wrapper | Manages dependencies and builds without requiring a global Maven install |
-| **Testing Setup** | `DemoApplicationTests.java` | Pre-configured JUnit / Spring Boot test context |
+| `@Component` | Class | Marks a class for registration in the container. |
+| `@Value` | Field | Injects a value from a configuration map into a field. |
+| `@Range` | Field | Defines the allowed minimum and maximum values for an integer field. |
+| `@Route` | Method | Maps a URI path to a controller method. |
 
-## Project Structure
+The project also includes three core framework classes:
+
+* **`Container`**: Scans and registers annotated classes, instantiates beans, and injects configuration values.
+* **`Validator`**: Validates object fields annotated with `@Range`.
+* **`Router`**: Dispatches incoming paths to methods annotated with `@Route`.
+
+---
+
+## 2. Learning Outcomes
+
+This project demonstrates how to:
+
+* Create custom Java annotations with appropriate `@Target` and `@Retention` policies.
+* Inspect class, field, and method annotations at runtime using Java Reflection.
+* Instantiate objects dynamically via reflection and inject configuration properties.
+* Enforce field-level constraints using annotation metadata.
+* Route and invoke methods dynamically based on annotation-defined paths.
+
+---
+
+## 3. Technologies Used
+
+* **Programming Language:** Java
+* **Java Version:** JDK 11 or newer
+* **IDE:** IntelliJ IDEA
+* **Libraries:** Java Standard Library (`java.lang.annotation`, `java.lang.reflect`, `java.util`)
+* **External Dependencies:** None
+
+---
+
+## 4. Project Structure
+
+All Java source files are located in the root source directory:
 
 ```text
-demo/
-├── .mvn/wrapper/                 # Maven Wrapper configuration files
-├── src/
-│   ├── main/
-│   │   ├── java/com/example/demo/
-│   │   │   └── DemoApplication.java       # Main Spring Boot entry point
-│   │   └── resources/
-│   │       ├── static/                    # Static web assets (CSS, JS, images)
-│   │       ├── templates/                 # Server-side HTML templates
-│   │       └── application.properties     # Application configuration properties
-│   └── test/
-│       └── java/com/example/demo/
-│           └── DemoApplicationTests.java  # Application context unit tests
-├── .gitattributes                # Git line-ending attributes
-├── .gitignore                    # Files and directories ignored by Git
-├── HELP.md                       # Spring Boot reference documentation links
-├── mvnw                          # Maven Wrapper script (Linux/macOS)
-├── mvnw.cmd                      # Maven Wrapper script (Windows)
-└── pom.xml                       # Maven dependencies and build configuration
-## Requirements
-
-* JDK 11 or newer
-
-## Build & Run
-
-```bash
-javac *.java
-java Main
-[Container] Registered: gradeController (GradeController)
-[Container] Skipped: ReportPrinter (no @Component)
-[Container] Injected: app.name -> GradeController.appName
-[Container] Injected: app.passMark -> GradeController.passMark
---- Validation ---
-VIOLATION: score - Score must be between 0 and 100 (actual: 120)
-OK
-VIOLATION: semester - Value out of range (actual: 15)
---- Routing ---
-[Router] /hello -> Welcome to CampusBoot
-[Router] /status -> Pass mark is 40
-[Router] /unknown -> 404 Not Found: /unknown
-fieldName - message (actual: value)
+CampusBoot/
+├── Component.java
+├── Value.java
+├── Range.java
+├── Route.java
+├── Container.java
+├── GradeController.java
+├── ReportPrinter.java
+├── Student.java
+├── Validator.java
+├── Router.java
+├── Main.java
+└── answers.txt
